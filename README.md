@@ -74,7 +74,7 @@ reference from `TP8` / J2 pin 7 when connecting a programmer.
 | 1 | PB8/BOOT0 | `BOOT1` button to 3V3; `R1` 10 kΩ pull-down to GND |
 | 2, 3 | PF0, PF1 | Not connected (no crystal) |
 | 4 | NRST | `RESET1` button to GND; `R2` 10 kΩ pull-up; `C1` 0.1 µF |
-| 5, 16 | VDDA, VDD | 3V3, decoupled by `C2`/`C5` (1 µF) |
+| 5, 16 | VDDA, VDD | 3V3, decoupled by `C2`/`C5` (1 µF), `C7`/`C8` (100 nF) and `C9` (10 nF) |
 | 6–11 | PA0–PA5 | Broken out to J2 pins 1–6 |
 | 12 | PA6 | Not connected |
 | 13 | PA7 | `MCU_LED` net → gate of `Q1` → MCU LED; also `TP7` |
@@ -150,7 +150,8 @@ cd mcu_board
 ## Manufacturing the board
 
 The Gerbers and drill files in `jlcpcb/` were exported from the rev 0.6 design with
-KiCad 10.0.3. The BOM and CPL are the same as for rev 0.5.
+KiCad 10.0.3. The BOM and CPL match the rev 0.6 board: the rev 0.5 BOM plus the `C7`, `C8`
+(100 nF; LCSC `C960916`) and `C9` (10 nF; LCSC `C15195`) decoupling capacitors.
 
 ### PCB fabrication
 
@@ -313,6 +314,14 @@ The STM32F042 ROM bootloader supports USB DFU on the same USB-C connector:
   and two new GND vias at `Q1` and near `C3` replace the two old LED-cathode vias.
 - Silkscreen changed to `FSTP v0.6` and Gerbers re-exported. No parts were changed or
   moved; the BOM and CPL are unchanged.
+- **Decoupling for the STM32F042 (Pinscope review, 2026-12-30).** Added `C7`/`C8` (100 nF,
+  50 V X7R 0402, LCSC `C960916`) from `3V3` to `GND` next to `U1` and `C9` (10 nF, 50 V
+  X7R 0402, LCSC `C15195`) on the VDDA supply; routed on `F.Cu` into the existing GND pour,
+  and nudged the `U2`/`C1` silkscreen designators to make room. Also fixed the `LED1`,
+  `LED2` and `J3` reference designators in the layout (they were stored as the silkscreen
+  labels `3V3`, `MCU`, `SWDIO/SWCLK`), with the visible silkscreen text now placed as
+  separate silk texts. BOM/CPL, Gerbers and drill files re-exported; `docs/schematic.png`
+  updated.
 
 ### Rev 0.5 and earlier
 
