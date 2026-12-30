@@ -12,3 +12,4 @@ _autosave-*
 \#auto_saved_files\#
 mcu_firmware/Debug
 mcu_firmware/Release
+mcu_firmware/build/
