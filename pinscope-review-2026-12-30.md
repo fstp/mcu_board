@@ -87,3 +87,15 @@ project id `c3d1655852ed`, user `local`. Cost $4.36, runtime 3 min 28 s.
 - The C7/C8 footprint finding from the review above does not apply here: rev 0.6 has no
   pre-existing C7/C8, and its 22 uF `C3` uses C3845593 (0402, matching footprint). The new
   C7/C8 in this repo are the added 100 nF decoupling caps.
+
+## Follow-up check of this repo (2026-12-30)
+
+- The Pinscope run covered the USB-A design, so its "coverage confirmed" list does not fully
+  apply to this USB-C board. Here `C6` on the TPS25200 input is 0.1 uF (not 1 uF) and `5VUSB`
+  has 22 uF (not 45 uF).
+- `C8` and `C9` were moved, because their first positions (listed above) had long 3V3 paths to
+  `U1`, about 8 mm and 12 mm with vias. Now `C8` is at (113.6, 81.62) beside VDD pin 16 and `C9`
+  at (122.65, 81.2) beside VDDA pin 5, both rotated 270 degrees.
+- The BOM still listed the LEDs as `3V3` and `MCU` while the CPL used `LED1` and `LED2`. The BOM
+  now uses `LED1` and `LED2`.
+- Gerbers, drill files, zip and CPL re-exported. DRC: no errors, 0 unconnected items.

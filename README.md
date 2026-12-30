@@ -312,16 +312,15 @@ The STM32F042 ROM bootloader supports USB DFU on the same USB-C connector:
 
 - `Q1` now uses the `Transistor_FET:Q_NMOS_GSD` symbol, the traces around it are rerouted,
   and two new GND vias at `Q1` and near `C3` replace the two old LED-cathode vias.
-- Silkscreen changed to `FSTP v0.6` and Gerbers re-exported. No parts were changed or
-  moved; the BOM and CPL are unchanged.
-- **Decoupling for the STM32F042 (Pinscope review, 2026-12-30).** Added `C7`/`C8` (100 nF,
-  50 V X7R 0402, LCSC `C960916`) from `3V3` to `GND` next to `U1` and `C9` (10 nF, 50 V
-  X7R 0402, LCSC `C15195`) on the VDDA supply; routed on `F.Cu` into the existing GND pour,
-  and nudged the `U2`/`C1` silkscreen designators to make room. Also fixed the `LED1`,
-  `LED2` and `J3` reference designators in the layout (they were stored as the silkscreen
-  labels `3V3`, `MCU`, `SWDIO/SWCLK`), with the visible silkscreen text now placed as
-  separate silk texts. BOM/CPL, Gerbers and drill files re-exported; `docs/schematic.png`
-  updated.
+- Silkscreen changed to `FSTP v0.6` and Gerbers re-exported.
+- **Decoupling for the STM32F042** (from a Pinscope review, see
+  [`pinscope-review-2026-12-30.md`](pinscope-review-2026-12-30.md)). Added `C7`/`C8` (100 nF,
+  50 V X7R 0402, LCSC `C960916`) for VDD, with `C8` right beside `U1` pin 16, and `C9`
+  (10 nF, 50 V X7R 0402, LCSC `C15195`) right beside VDDA, pin 5.
+- The layout, BOM and CPL now use the schematic designators `LED1`, `LED2` and `J3`. The
+  silkscreen still shows the labels `3V3`, `MCU` and `SWDIO/SWCLK`.
+- No existing parts were moved or changed. The BOM and CPL differ from rev 0.5 only in the
+  three new capacitors and the LED designators.
 
 ### Rev 0.5 and earlier
 
