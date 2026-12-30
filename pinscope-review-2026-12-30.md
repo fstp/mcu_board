@@ -72,9 +72,18 @@ project id `c3d1655852ed`, user `local`. Cost $4.36, runtime 3 min 28 s.
 - Verification for this repo: `kicad-cli sch erc` unchanged (4 pre-existing violations:
   2 lib_symbol_mismatch, footprint_link_issues, lib_symbol_issues); PADS netlist 37 parts /
   26 nets (was 34 / 26), C7.2-C9.2 on /3V3 and pin 1 on GND.
-- Not yet updated in this repo: PCB layout (`mcu_board.kicad_pcb` still has 34 footprints),
-  fab outputs (Gerbers, BOM, CPL), `docs/schematic.png` and the README parts/BOM notes, so
-  DRC will report schematic parity for the three new footprints until the board is updated.
+- PCB update (2026-12-30): added `C7` (111.925, 82.575), `C8` (125.725, 83.775, rotated 90
+  degrees) and `C9` (123.625, 85.275) as `C_0402_1005Metric` footprints (pad 1 GND, pad 2
+  /3V3), each tied to the existing /3V3 copper with a short F.Cu track, and refilled the
+  GND zones. GND pads connect solid to the pour. Also fixed the `LED1`/`LED2`/`J3` reference
+  designators (they were stored as the silkscreen labels `3V3`, `MCU`, `SWDIO/SWCLK`; the
+  labels are now separate silk texts) and moved the `U2`/`C1` reference texts aside.
+- Refreshed for the updated board: BOM (adds C7/C8 100 nF LCSC C960916 and C9 10 nF LCSC
+  C15195), CPL (adds the three caps; LED1/LED2 designators), Gerbers, drill files/zip and
+  `docs/schematic.png`. DRC on the repo board: 22 violations (21 lib_footprint_mismatch +
+  1 lib_footprint_issues, all in the pre-existing library-mismatch class), 0 unconnected;
+  schematic parity 30 (28 Datasheet '~' vs empty field mismatches + 2 missing Mouser field,
+  no missing/extra footprints). ERC unchanged at 4 violations. Grid 0.2 mm, track 0.2 mm.
 - The C7/C8 footprint finding from the review above does not apply here: rev 0.6 has no
   pre-existing C7/C8, and its 22 uF `C3` uses C3845593 (0402, matching footprint). The new
   C7/C8 in this repo are the added 100 nF decoupling caps.
